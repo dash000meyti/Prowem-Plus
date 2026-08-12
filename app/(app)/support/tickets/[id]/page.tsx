@@ -63,7 +63,7 @@ export default async function SupportTicketPage({
         </dl>
 
         {ticket.internalNote ? (
-          <div className="mt-6 border border-prowem-border bg-prowem-elevated p-4">
+          <div className="mt-6 glass-panel p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-prowem-muted">
               Current internal note
             </p>

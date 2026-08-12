@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { parseSession, SESSION_COOKIE, isSupportRole } from "@/lib/auth/session";
-import { LogoutButton } from "@/components/app/logout-button";
+import { AppHeader } from "@/components/app/app-header";
 
 export default async function AppLayout({
   children,
@@ -30,35 +29,12 @@ export default async function AppLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-prowem-bg">
-      <header className="border-b border-prowem-border bg-prowem-surface/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <div className="flex items-center gap-6">
-            <Link href="/" className="font-display text-xl tracking-widest">
-              PROWEM
-            </Link>
-            <nav className="flex flex-wrap gap-4">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-prowem-muted transition hover:text-prowem-text"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="flex items-center gap-4 text-sm">
-            <div className="text-right">
-              <p className="text-prowem-text">{session.name}</p>
-              <p className="text-xs text-prowem-muted">{session.role.replaceAll("_", " ")}</p>
-            </div>
-            <LogoutButton />
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-6 py-8">{children}</main>
+    <div className="min-h-screen bg-prowem-bg text-white">
+      <div className="pointer-events-none fixed inset-0 bg-aurora opacity-60" />
+      <AppHeader links={links} userName={session.name} userRole={session.role} />
+      <main className="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        {children}
+      </main>
     </div>
   );
 }

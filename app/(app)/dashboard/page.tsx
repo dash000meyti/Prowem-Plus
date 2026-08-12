@@ -3,7 +3,7 @@ import Link from "next/link";
 import { parseSession, SESSION_COOKIE } from "@/lib/auth/session";
 import { getEvents } from "@/lib/api/events";
 import { getReadiness, summarizeReadiness } from "@/lib/api/readiness";
-import { StatusBadge } from "@/components/ui";
+import { GlassCard, StatusBadge } from "@/components/ui";
 import { formatShortDate } from "@/lib/utils";
 
 export default async function DashboardPage() {
@@ -22,11 +22,11 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-prowem-accent">
+      <p className="text-xs font-bold uppercase tracking-[0.28em] text-prowem-accent">
         Overview
       </p>
-      <h1 className="mt-2 font-display text-4xl tracking-wide md:text-5xl">
-        EVENT CARE DASHBOARD
+      <h1 className="mt-2 font-display text-3xl font-bold uppercase tracking-wide sm:text-4xl md:text-5xl">
+        EVENT CARE <span className="text-prowem-accent text-glow-green">DASHBOARD</span>
       </h1>
       <p className="mt-3 max-w-2xl text-prowem-muted">
         Before: Are we ready? During: Are we in control? Problem: Who should act? After:
@@ -35,13 +35,22 @@ export default async function DashboardPage() {
 
       <div className="mt-10 space-y-4">
         {withSummary.map(({ event, readiness }) => (
-          <article
+          <GlassCard
             key={event.id}
-            className="border border-prowem-border bg-prowem-surface p-5"
+            glow={
+              event.status === "LIVE"
+                ? "coral"
+                : readiness.overall === "blocked"
+                  ? "orange"
+                  : "green"
+            }
+            className="p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="font-display text-2xl tracking-wide">{event.name}</h2>
+                <h2 className="font-display text-2xl font-bold uppercase tracking-wide">
+                  {event.name}
+                </h2>
                 <p className="mt-1 text-sm text-prowem-muted">
                   {event.venue} · {formatShortDate(event.startAt)} –{" "}
                   {formatShortDate(event.endAt)}
@@ -60,36 +69,29 @@ export default async function DashboardPage() {
                   }
                   label={event.status}
                 />
-                <StatusBadge status={readiness.overall} label={`Readiness ${readiness.overall}`} />
+                <StatusBadge
+                  status={readiness.overall}
+                  label={`Readiness ${readiness.overall}`}
+                />
               </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={`/events/${event.id}/readiness`}
-                className="text-sm text-prowem-accent hover:underline"
-              >
-                Readiness →
-              </Link>
-              <Link
-                href={`/events/${event.id}/live`}
-                className="text-sm text-prowem-accent hover:underline"
-              >
-                Live Control →
-              </Link>
-              <Link
-                href={`/events/${event.id}/issues`}
-                className="text-sm text-prowem-accent hover:underline"
-              >
-                Issues →
-              </Link>
-              <Link
-                href={`/events/${event.id}/report`}
-                className="text-sm text-prowem-accent hover:underline"
-              >
-                Report →
-              </Link>
+              {[
+                ["Readiness", `/events/${event.id}/readiness`],
+                ["Live Control", `/events/${event.id}/live`],
+                ["Issues", `/events/${event.id}/issues`],
+                ["Report", `/events/${event.id}/report`],
+              ].map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="rounded-pill border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-prowem-accent transition hover:border-prowem-accent/50"
+                >
+                  {label} →
+                </Link>
+              ))}
             </div>
-          </article>
+          </GlassCard>
         ))}
       </div>
     </div>

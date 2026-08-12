@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, DM_Sans } from "next/font/google";
+import { Montserrat, Rajdhani } from "next/font/google";
 import "./globals.css";
 
-const display = Bebas_Neue({
-  weight: "400",
+const display = Rajdhani({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-display",
 });
 
-const sans = DM_Sans({
+const sans = Montserrat({
   subsets: ["latin"],
   variable: "--font-sans",
 });

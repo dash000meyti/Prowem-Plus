@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0a0e14;
-  --surface: #121820;
-  --elevated: #1a222d;
-  --border: #2a3544;
-  --muted: #8b9bb0;
-  --text: #f0f4f8;
-  --accent: #c8f542;
+  --bg: #05070a;
+  --text: #ffffff;
+  --muted: #9aa3b2;
+  --accent: #39ff6a;
+  --coral: #ff6b3d;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
 }
 
 html {
@@ -20,11 +20,99 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  min-height: 100svh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(57, 255, 106, 0.08), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0, 212, 255, 0.06), transparent 45%);
+  background-attachment: fixed;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
 ::selection {
-  background: rgba(200, 245, 66, 0.35);
-  color: #0a0e14;
+  background: rgba(57, 255, 106, 0.35);
+  color: #05070a;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-glass border border-white/10 bg-white/[0.05] shadow-glass backdrop-blur-xl;
+  }
+
+  .glass-panel-strong {
+    @apply rounded-glass border border-white/15 bg-black/40 shadow-glass backdrop-blur-2xl;
+  }
+
+  .neon-border-green {
+    border: 1px solid rgba(57, 255, 106, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(57, 255, 106, 0.15) inset,
+      0 0 18px rgba(57, 255, 106, 0.25);
+  }
+
+  .neon-border-orange {
+    border: 1px solid rgba(255, 122, 24, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(255, 122, 24, 0.12) inset,
+      0 0 18px rgba(255, 122, 24, 0.25);
+  }
+
+  .neon-border-cyan {
+    border: 1px solid rgba(0, 212, 255, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(0, 212, 255, 0.12) inset,
+      0 0 18px rgba(0, 212, 255, 0.25);
+  }
+
+  .neon-border-purple {
+    border: 1px solid rgba(192, 38, 255, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(192, 38, 255, 0.12) inset,
+      0 0 18px rgba(192, 38, 255, 0.25);
+  }
+
+  .neon-border-coral {
+    border: 1px solid rgba(255, 107, 61, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(255, 107, 61, 0.12) inset,
+      0 0 18px rgba(255, 107, 61, 0.25);
+  }
+
+  .btn-primary-glow {
+    @apply inline-flex items-center justify-center rounded-pill bg-prowem-accent px-6 py-3 text-sm font-semibold text-black shadow-glow transition hover:bg-prowem-accentDim;
+  }
+
+  .btn-cta-coral {
+    @apply inline-flex items-center justify-center rounded-pill bg-cta-gradient px-6 py-3 text-sm font-semibold text-white shadow-glow-coral transition hover:brightness-110;
+  }
+
+  .btn-ghost-glass {
+    @apply inline-flex items-center justify-center rounded-pill border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-prowem-accent/50 hover:text-prowem-accent;
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 24px rgba(57, 255, 106, 0.45);
+  }
+
+  .section-aurora {
+    @apply relative overflow-hidden;
+  }
+
+  .section-aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--tw-gradient-stops, theme("backgroundImage.aurora"));
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 @layer utilities {

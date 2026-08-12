@@ -1,22 +1,26 @@
+import { MarketingFooter, MarketingHeader } from "@/components/marketing/chrome";
 import {
+  BetaSection,
+  ConnectedSection,
   Hero,
   JourneySection,
+  ManagedSection,
   OverviewSection,
   PromiseSection,
-  ResponsiveSection,
   WhatYouGet,
 } from "@/components/marketing/sections";
-import { MarketingFooter, MarketingHeader } from "@/components/marketing/chrome";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-prowem-bg">
+    <div className="min-h-screen bg-prowem-bg text-white">
       <MarketingHeader />
       <Hero />
       <PromiseSection />
       <WhatYouGet />
       <JourneySection />
-      <ResponsiveSection />
+      <ConnectedSection />
+      <BetaSection />
+      <ManagedSection />
       <OverviewSection />
       <MarketingFooter />
     </div>

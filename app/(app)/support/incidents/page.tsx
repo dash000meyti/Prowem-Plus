@@ -27,7 +27,7 @@ export default async function IncidentsPage() {
         {services.map((svc) => (
           <article
             key={svc.serviceId}
-            className="border border-prowem-border bg-prowem-surface p-4"
+            className="glass-panel p-4"
           >
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-display text-xl tracking-wide">{svc.name}</h3>
@@ -56,7 +56,7 @@ export default async function IncidentsPage() {
           return (
             <article
               key={incident.id}
-              className="border border-prowem-border bg-prowem-surface p-5"
+              className="glass-panel neon-border-coral p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>

@@ -14,8 +14,8 @@ export function EventContextPanel({
 }) {
   return (
     <aside className="space-y-4">
-      <div className="border border-prowem-border bg-prowem-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-prowem-accent">
+      <div className="glass-panel neon-border-green p-5">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-prowem-accent">
           Event context
         </p>
         {event ? (
@@ -43,8 +43,8 @@ export function EventContextPanel({
         )}
       </div>
 
-      <div className="border border-prowem-border bg-prowem-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-prowem-muted">
+      <div className="glass-panel neon-border-orange p-5">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-prowem-muted">
           Ticket signals
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -65,8 +65,8 @@ export function EventContextPanel({
         </dl>
       </div>
 
-      <div className="border border-prowem-border bg-prowem-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-prowem-muted">
+      <div className="glass-panel neon-border-coral p-5">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-prowem-muted">
           Linked incident
         </p>
         {incident ? (

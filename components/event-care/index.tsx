@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { StatusBadge, PriorityBadge } from "@/components/ui";
+import { StatusBadge, PriorityBadge, GlassCard } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 import type {
   Event,
@@ -23,6 +23,15 @@ const checkLabels: Record<string, string> = {
   PAYMENT_VERIFICATION: "Payment Verification",
 };
 
+function glowForStatus(
+  status: string,
+): "green" | "orange" | "coral" | "cyan" | "none" {
+  if (status === "ready" || status === "RESOLVED" || status === "FINISHED") return "green";
+  if (status === "warning" || status === "DELAYED" || status === "IN_PROGRESS") return "orange";
+  if (status === "blocked" || status === "OPEN" || status === "LIVE") return "coral";
+  return "cyan";
+}
+
 export function EventNav({ eventId, active }: { eventId: string; active: string }) {
   const items = [
     { href: `/events/${eventId}/readiness`, key: "readiness", label: "Readiness" },
@@ -32,20 +41,22 @@ export function EventNav({ eventId, active }: { eventId: string; active: string 
   ];
 
   return (
-    <div className="mb-8 flex flex-wrap gap-2 border-b border-prowem-border pb-4">
-      {items.map((item) => (
-        <Link
-          key={item.key}
-          href={item.href}
-          className={
-            active === item.key
-              ? "rounded-sm bg-prowem-accent px-3 py-1.5 text-sm font-semibold text-prowem-bg"
-              : "rounded-sm px-3 py-1.5 text-sm text-prowem-muted hover:text-prowem-text"
-          }
-        >
-          {item.label}
-        </Link>
-      ))}
+    <div className="-mx-4 mb-8 overflow-x-auto px-4 sm:mx-0 sm:overflow-visible sm:px-0">
+      <div className="flex min-w-max gap-2 sm:min-w-0 sm:flex-wrap">
+        {items.map((item) => (
+          <Link
+            key={item.key}
+            href={item.href}
+            className={
+              active === item.key
+                ? "rounded-pill bg-prowem-accent px-4 py-2.5 text-sm font-semibold text-black shadow-glow-sm"
+                : "glass-panel rounded-pill px-4 py-2.5 text-sm text-white/70 hover:text-white"
+            }
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
@@ -53,12 +64,14 @@ export function EventNav({ eventId, active }: { eventId: string; active: string 
 export function EventHeader({ event }: { event: Event }) {
   return (
     <div className="mb-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-prowem-accent">
+      <p className="text-xs font-bold uppercase tracking-[0.28em] text-prowem-accent">
         Event Care
       </p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-4xl tracking-wide md:text-5xl">{event.name}</h1>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-wide sm:text-4xl md:text-5xl">
+            {event.name}
+          </h1>
           <p className="mt-2 text-sm text-prowem-muted">
             {event.venue} · {formatDate(event.startAt)} – {formatDate(event.endAt)}
           </p>
@@ -93,12 +106,13 @@ export function ReadinessGrid({ checks }: { checks: ReadinessCheck[] }) {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {checks.map((check) => (
-          <article
+          <GlassCard
             key={check.id}
-            className="border border-prowem-border bg-prowem-surface p-4"
+            glow={glowForStatus(check.status)}
+            className="p-4"
           >
             <div className="flex items-start justify-between gap-3">
-              <h3 className="font-display text-xl tracking-wide">
+              <h3 className="font-display text-xl font-bold uppercase tracking-wide">
                 {checkLabels[check.checkType] ?? check.checkType}
               </h3>
               <StatusBadge status={check.status} label={check.status} />
@@ -106,11 +120,11 @@ export function ReadinessGrid({ checks }: { checks: ReadinessCheck[] }) {
             {check.message ? (
               <p className="mt-3 text-sm text-prowem-muted">{check.message}</p>
             ) : null}
-            <p className="mt-3 text-xs text-prowem-muted/80">
+            <p className="mt-3 text-xs text-white/40">
               Checked {formatDate(check.lastCheckedAt)}
               {check.errorCode ? ` · ${check.errorCode}` : ""}
             </p>
-          </article>
+          </GlassCard>
         ))}
       </div>
     </div>
@@ -121,16 +135,17 @@ export function LiveControlBoard({ matches }: { matches: LiveMatchState[] }) {
   return (
     <div className="space-y-4">
       {matches.map((match) => (
-        <article
+        <GlassCard
           key={match.id}
-          className="border border-prowem-border bg-prowem-surface p-5"
+          glow={glowForStatus(match.status)}
+          className="p-5"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-prowem-muted">
+              <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                 {match.matchLabel}
               </p>
-              <h3 className="mt-1 font-display text-2xl tracking-wide">
+              <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-wide">
                 {match.homeTeam} vs {match.awayTeam}
               </h3>
               <p className="mt-1 text-sm text-prowem-muted">
@@ -176,7 +191,7 @@ export function LiveControlBoard({ matches }: { matches: LiveMatchState[] }) {
           {match.notes ? (
             <p className="mt-4 text-sm text-prowem-muted">{match.notes}</p>
           ) : null}
-        </article>
+        </GlassCard>
       ))}
     </div>
   );
@@ -186,16 +201,19 @@ export function IssueList({ issues }: { issues: OperationalIssue[] }) {
   return (
     <div className="space-y-4">
       {issues.map((issue) => (
-        <article
+        <GlassCard
           key={issue.id}
-          className="border border-prowem-border bg-prowem-surface p-5"
+          glow={issue.kind === "PROWEM_SERVICE" ? "coral" : "orange"}
+          className="p-5"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-prowem-accent">
                 {issue.kind === "PROWEM_SERVICE" ? "PROWEM Service" : "Operational"}
               </p>
-              <h3 className="mt-1 font-display text-2xl tracking-wide">{issue.title}</h3>
+              <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-wide">
+                {issue.title}
+              </h3>
             </div>
             <StatusBadge
               status={
@@ -209,7 +227,7 @@ export function IssueList({ issues }: { issues: OperationalIssue[] }) {
             />
           </div>
           <p className="mt-3 text-sm text-prowem-muted">{issue.description}</p>
-          <div className="mt-4 flex flex-wrap gap-3 text-xs text-prowem-muted">
+          <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/45">
             <span>Opened {formatDate(issue.createdAt)}</span>
             {issue.resolvedAt ? <span>Resolved {formatDate(issue.resolvedAt)}</span> : null}
             {issue.ticketId ? (
@@ -221,7 +239,7 @@ export function IssueList({ issues }: { issues: OperationalIssue[] }) {
               </Link>
             ) : null}
           </div>
-        </article>
+        </GlassCard>
       ))}
     </div>
   );
@@ -229,55 +247,59 @@ export function IssueList({ issues }: { issues: OperationalIssue[] }) {
 
 export function ReportView({ report }: { report: PostEventReport }) {
   return (
-    <div className="space-y-8">
-      <article className="border border-prowem-border bg-prowem-surface p-6">
-        <h3 className="font-display text-2xl tracking-wide">Summary</h3>
+    <div className="space-y-6">
+      <GlassCard glow="green" className="p-6">
+        <h3 className="font-display text-2xl font-bold uppercase tracking-wide">Summary</h3>
         <p className="mt-3 text-prowem-muted">{report.summary}</p>
-        <p className="mt-4 text-xs text-prowem-muted">
+        <p className="mt-4 text-xs text-white/40">
           Generated {formatDate(report.generatedAt)}
         </p>
-      </article>
+      </GlassCard>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "Total issues", value: report.totalIssues },
-          { label: "Resolved", value: report.resolvedIssues },
-          { label: "Open tickets", value: report.openTickets },
-          { label: "P1 count", value: report.p1Count },
+          { label: "Total issues", value: report.totalIssues, glow: "orange" as const },
+          { label: "Resolved", value: report.resolvedIssues, glow: "green" as const },
+          { label: "Open tickets", value: report.openTickets, glow: "cyan" as const },
+          { label: "P1 count", value: report.p1Count, glow: "coral" as const },
         ].map((stat) => (
-          <div
-            key={stat.label}
-            className="border border-prowem-border bg-prowem-elevated p-4"
-          >
-            <p className="text-xs uppercase tracking-[0.2em] text-prowem-muted">
-              {stat.label}
+          <GlassCard key={stat.label} glow={stat.glow} className="p-4">
+            <p className="text-xs uppercase tracking-[0.2em] text-white/50">{stat.label}</p>
+            <p className="mt-2 font-display text-4xl font-bold text-prowem-accent text-glow-green">
+              {stat.value}
             </p>
-            <p className="mt-2 font-display text-4xl text-prowem-accent">{stat.value}</p>
-          </div>
+          </GlassCard>
         ))}
       </div>
 
-      <article className="border border-prowem-border bg-prowem-surface p-6">
-        <h3 className="font-display text-2xl tracking-wide">Improvements</h3>
+      <GlassCard glow="purple" className="p-6">
+        <h3 className="font-display text-2xl font-bold uppercase tracking-wide">
+          Improvements
+        </h3>
         <ul className="mt-4 space-y-3">
           {report.improvements.map((item) => (
-            <li key={item} className="border-l-2 border-prowem-accent pl-4 text-sm text-prowem-muted">
+            <li
+              key={item}
+              className="border-l-2 border-prowem-accent pl-4 text-sm text-prowem-muted"
+            >
               {item}
             </li>
           ))}
         </ul>
-      </article>
+      </GlassCard>
 
       {report.feedback ? (
-        <article className="border border-prowem-border bg-prowem-surface p-6">
-          <h3 className="font-display text-2xl tracking-wide">Feedback</h3>
+        <GlassCard glow="cyan" className="p-6">
+          <h3 className="font-display text-2xl font-bold uppercase tracking-wide">
+            Feedback
+          </h3>
           <p className="mt-3 text-sm text-prowem-muted">
             CSAT {report.feedback.csat ?? "—"} · NPS {report.feedback.nps ?? "—"}
           </p>
           {report.feedback.comment ? (
-            <p className="mt-3 text-prowem-text">{report.feedback.comment}</p>
+            <p className="mt-3 text-white">{report.feedback.comment}</p>
           ) : null}
-        </article>
+        </GlassCard>
       ) : null}
     </div>
   );
@@ -295,42 +317,71 @@ export function TicketList({
   }
 
   return (
-    <div className="overflow-hidden border border-prowem-border">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-prowem-elevated text-xs uppercase tracking-wider text-prowem-muted">
-          <tr>
-            <th className="px-4 py-3">Priority</th>
-            <th className="px-4 py-3">Subject</th>
-            <th className="px-4 py-3">Status</th>
-            <th className="px-4 py-3">Updated</th>
-          </tr>
-        </thead>
-        <tbody>
-          {tickets.map((ticket) => (
-            <tr key={ticket.id} className="border-t border-prowem-border">
-              <td className="px-4 py-3">
-                <PriorityBadge priority={ticket.priority} />
-              </td>
-              <td className="px-4 py-3">
-                <Link
-                  href={`${basePath}/${ticket.id}`}
-                  className="font-medium text-prowem-text hover:text-prowem-accent"
-                >
-                  {ticket.subject}
-                </Link>
-                <p className="mt-1 text-xs text-prowem-muted">
-                  {ticket.category}
-                  {ticket.eventId ? ` · ${ticket.eventId}` : ""}
-                </p>
-              </td>
-              <td className="px-4 py-3 text-prowem-muted">
+    <>
+      <div className="space-y-3 md:hidden">
+        {tickets.map((ticket) => (
+          <Link
+            key={ticket.id}
+            href={`${basePath}/${ticket.id}`}
+            className="glass-panel block p-4 transition active:bg-white/10"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <PriorityBadge priority={ticket.priority} />
+              <span className="text-xs text-prowem-muted">
                 {ticket.status.replaceAll("_", " ")}
-              </td>
-              <td className="px-4 py-3 text-prowem-muted">{formatDate(ticket.updatedAt)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+              </span>
+            </div>
+            <p className="mt-3 font-medium text-white">{ticket.subject}</p>
+            <p className="mt-1 text-xs text-prowem-muted">
+              {ticket.category}
+              {ticket.eventId ? ` · ${ticket.eventId}` : ""}
+            </p>
+            <p className="mt-2 text-xs text-white/40">{formatDate(ticket.updatedAt)}</p>
+          </Link>
+        ))}
+      </div>
+
+      <div className="glass-panel hidden overflow-hidden md:block">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-white/5 text-xs uppercase tracking-wider text-white/50">
+              <tr>
+                <th className="px-4 py-3">Priority</th>
+                <th className="px-4 py-3">Subject</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tickets.map((ticket) => (
+                <tr key={ticket.id} className="border-t border-white/10">
+                  <td className="px-4 py-3">
+                    <PriorityBadge priority={ticket.priority} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <Link
+                      href={`${basePath}/${ticket.id}`}
+                      className="font-medium text-white hover:text-prowem-accent"
+                    >
+                      {ticket.subject}
+                    </Link>
+                    <p className="mt-1 text-xs text-prowem-muted">
+                      {ticket.category}
+                      {ticket.eventId ? ` · ${ticket.eventId}` : ""}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3 text-prowem-muted">
+                    {ticket.status.replaceAll("_", " ")}
+                  </td>
+                  <td className="px-4 py-3 text-prowem-muted">
+                    {formatDate(ticket.updatedAt)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
   );
 }

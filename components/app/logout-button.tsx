@@ -14,7 +14,7 @@ export function LogoutButton() {
         router.push("/login");
         router.refresh();
       }}
-      className="rounded-sm border border-prowem-border px-3 py-1.5 text-xs uppercase tracking-wider text-prowem-muted transition hover:border-prowem-accent hover:text-prowem-accent"
+      className="btn-ghost-glass w-full !px-3 !py-2.5 text-xs uppercase tracking-wider sm:w-auto"
     >
       Logout
     </button>

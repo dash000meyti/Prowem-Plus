@@ -24,12 +24,16 @@ export default async function TicketsPage() {
         event context and priority.
       </p>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <TicketList tickets={tickets} />
-        <CreateTicketForm
-          customerId={session.customerId ?? "cust_vienna_fc"}
-          userId={session.id}
-        />
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
+        <div className="order-2 lg:order-1">
+          <TicketList tickets={tickets} />
+        </div>
+        <div className="order-1 lg:order-2">
+          <CreateTicketForm
+            customerId={session.customerId ?? "cust_vienna_fc"}
+            userId={session.id}
+          />
+        </div>
       </div>
     </div>
   );

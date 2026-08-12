@@ -18,7 +18,7 @@ export default async function HelpPage() {
         {faqs.map((faq) => (
           <article
             key={faq.id}
-            className="border border-prowem-border bg-prowem-surface p-5"
+            className="glass-panel p-5"
           >
             <h2 className="font-display text-2xl tracking-wide">{faq.question}</h2>
             <p className="mt-3 text-sm leading-relaxed text-prowem-muted">{faq.answer}</p>

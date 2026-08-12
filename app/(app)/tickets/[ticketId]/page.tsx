@@ -60,7 +60,7 @@ export default async function TicketDetailPage({
         </dl>
 
         {ticket.customerNote ? (
-          <div className="mt-6 border border-prowem-border bg-prowem-surface p-4">
+          <div className="mt-6 glass-panel p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-prowem-muted">
               Customer note
             </p>
@@ -69,7 +69,7 @@ export default async function TicketDetailPage({
         ) : null}
 
         {ticket.resolution ? (
-          <div className="mt-6 border border-prowem-border bg-prowem-surface p-4">
+          <div className="mt-6 glass-panel p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-prowem-muted">
               Resolution
             </p>

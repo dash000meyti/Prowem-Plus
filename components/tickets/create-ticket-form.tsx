@@ -51,10 +51,7 @@ export function CreateTicketForm({
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="border border-prowem-border bg-prowem-surface p-5"
-    >
+    <form onSubmit={onSubmit} className="glass-panel neon-border-green p-5">
       <h2 className="font-display text-2xl tracking-wide">Create ticket</h2>
       <p className="mt-2 text-sm text-prowem-muted">
         Mock create — persisted in-memory for this server process.
@@ -66,7 +63,7 @@ export function CreateTicketForm({
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="mt-2 w-full border border-prowem-border bg-prowem-bg px-3 py-2 text-sm text-prowem-text outline-none focus:border-prowem-accent"
+          className="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-prowem-accent"
         />
       </label>
 
@@ -77,7 +74,7 @@ export function CreateTicketForm({
           rows={4}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="mt-2 w-full border border-prowem-border bg-prowem-bg px-3 py-2 text-sm text-prowem-text outline-none focus:border-prowem-accent"
+          className="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-prowem-accent"
         />
       </label>
 
@@ -87,7 +84,7 @@ export function CreateTicketForm({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as TicketCategory)}
-            className="mt-2 w-full border border-prowem-border bg-prowem-bg px-3 py-2 text-sm text-prowem-text"
+            className="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
           >
             {[
               "STREAMING",
@@ -109,7 +106,7 @@ export function CreateTicketForm({
           <select
             value={priority}
             onChange={(e) => setPriority(e.target.value as TicketPriority)}
-            className="mt-2 w-full border border-prowem-border bg-prowem-bg px-3 py-2 text-sm text-prowem-text"
+            className="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
           >
             {["P1", "P2", "P3", "P4"].map((p) => (
               <option key={p} value={p}>
@@ -125,7 +122,7 @@ export function CreateTicketForm({
         <select
           value={eventId}
           onChange={(e) => setEventId(e.target.value)}
-          className="mt-2 w-full border border-prowem-border bg-prowem-bg px-3 py-2 text-sm text-prowem-text"
+          className="mt-2 w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
         >
           <option value="evt_vienna_youth_2026">Vienna Youth Cup 2026</option>
           <option value="evt_zurich_summer">Zurich Summer League Finals</option>
@@ -138,7 +135,7 @@ export function CreateTicketForm({
       <button
         type="submit"
         disabled={saving}
-        className="mt-5 w-full bg-prowem-accent px-4 py-3 text-sm font-semibold text-prowem-bg hover:bg-prowem-accentDim disabled:opacity-60"
+        className="btn-primary-glow mt-5 w-full disabled:opacity-60"
       >
         {saving ? "Creating..." : "Create ticket"}
       </button>
