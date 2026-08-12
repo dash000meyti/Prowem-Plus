@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # When backend is ready, set this to the API base URL:
+      # - NEXT_PUBLIC_API_URL=https://api.example.com
+    restart: unless-stopped
